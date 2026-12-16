@@ -1,15 +1,17 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isOwner() {
-      return request.auth != null && request.auth.uid == "f3PzESsKDJcJxn754wo8mSzqwG22";
-    }
+    // Acesso aberto: quem tiver o link usa o app. O link não deve ser divulgado.
     match /nodes/{id} {
-      allow read, delete: if isOwner();
-      allow create, update: if isOwner()
-        && request.resource.data.type in ["folder", "item"]
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.type in ["folder", "item"]
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 200
+        && (!("quantity" in request.resource.data)
+            || (request.resource.data.quantity is string && request.resource.data.quantity.size() <= 500))
+        && (!("notes" in request.resource.data)
+            || (request.resource.data.notes is string && request.resource.data.notes.size() <= 2000))
         && (request.resource.data.parentId == null
             || (request.resource.data.parentId is string
                 && request.resource.data.parentId != id));
