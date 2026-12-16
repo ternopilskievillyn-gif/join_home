@@ -9,7 +9,10 @@ service cloud.firestore {
       allow create, update: if isOwner()
         && request.resource.data.type in ["folder", "item"]
         && request.resource.data.name is string
-        && request.resource.data.name.size() > 0;
+        && request.resource.data.name.size() > 0
+        && (request.resource.data.parentId == null
+            || (request.resource.data.parentId is string
+                && request.resource.data.parentId != id));
     }
   }
 }

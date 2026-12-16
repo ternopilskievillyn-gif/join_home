@@ -1,6 +1,6 @@
 import { addDoc, collection, doc, serverTimestamp, updateDoc, writeBatch } from 'firebase/firestore'
 import { db } from './firebase.js'
-import { getDescendantIds } from './tree.js'
+import { deletionOrder } from './tree.js'
 
 export async function createNode({ type, name, parentId = null, quantity = '', notes = '' }) {
   const data = { type, name: name.trim(), parentId, notes, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }
@@ -15,7 +15,7 @@ export async function updateNode(id, patch) {
 }
 
 export async function deleteTree(nodes, id) {
-  const ids = [id, ...getDescendantIds(nodes, id)]
+  const ids = deletionOrder(nodes, id) // folhas primeiro: falha parcial não gera órfãos
   for (let i = 0; i < ids.length; i += 500) {
     const batch = writeBatch(db)
     ids.slice(i, i + 500).forEach(x => batch.delete(doc(db, 'nodes', x)))

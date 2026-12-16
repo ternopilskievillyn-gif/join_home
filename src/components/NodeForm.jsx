@@ -7,7 +7,7 @@ export default function NodeForm({ nodes, initial, parentId, onSave, onCancel })
   const [name, setName] = useState(initial?.name ?? '')
   const [quantity, setQuantity] = useState(initial?.quantity ?? '')
   const [notes, setNotes] = useState(initial?.notes ?? '')
-  const [target, setTarget] = useState(initial?.parentId ?? parentId ?? null)
+  const [target, setTarget] = useState(editing ? (initial.parentId ?? null) : (parentId ?? null))
   const [error, setError] = useState('')
 
   const folders = nodes

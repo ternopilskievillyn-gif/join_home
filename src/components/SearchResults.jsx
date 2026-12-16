@@ -6,7 +6,8 @@ export default function SearchResults({ results, onPick }) {
     <ul className="list">
       {results.map(({ node, path }) => {
         const where = path.slice(0, -1)
-        const target = node.type === 'folder' ? node.id : node.parentId
+        const parent = path.length > 1 ? path[path.length - 2] : null
+        const target = node.type === 'folder' ? node.id : parent?.id
         return (
           <li key={node.id}>
             <Link className="row" to={target ? `/pasta/${target}` : '/'} onClick={onPick}>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getChildren, getPath, getDescendantIds, canMove } from './tree.js'
+import { getChildren, getPath, getDescendantIds, canMove, validateParent, deletionOrder } from './tree.js'
 
 const nodes = [
   { id: 'casa', type: 'folder', name: 'Casa', parentId: null },
@@ -71,5 +71,47 @@ describe('canMove', () => {
   it('permite mover para outra pasta e para a raiz', () => {
     expect(canMove(nodes, 'arm', 'qrt')).toBe(true)
     expect(canMove(nodes, 'arm', null)).toBe(true)
+  })
+})
+
+describe('órfãos (I2)', () => {
+  it('getChildren(null) inclui nós cujo parentId não existe', () => {
+    const orf = [
+      { id: 'casa', type: 'folder', name: 'Casa', parentId: null },
+      { id: 'x', type: 'item', name: 'X', parentId: 'sumiu' },
+    ]
+    expect(getChildren(orf, null).map(n => n.id).sort()).toEqual(['casa', 'x'])
+  })
+  it('getChildren(id) de pasta existente não é afetado', () => {
+    expect(getChildren(nodes, 'coz').map(n => n.id)).toEqual(['arm'])
+  })
+})
+
+describe('validateParent (C1/I1)', () => {
+  it('raiz é válida', () => {
+    expect(validateParent(nodes, 'coz', null)).toBeNull()
+  })
+  it('rejeita pai inexistente', () => {
+    expect(validateParent(nodes, 'coz', 'nope')).toMatch(/destino/i)
+  })
+  it('rejeita pai que é item', () => {
+    expect(validateParent(nodes, undefined, 'arroz')).toMatch(/destino/i)
+  })
+  it('rejeita ser filha de si mesma ou de descendente', () => {
+    expect(validateParent(nodes, 'casa', 'casa')).toMatch(/destino/i)
+    expect(validateParent(nodes, 'casa', 'arm')).toMatch(/destino/i)
+  })
+  it('aceita pasta existente ao criar', () => {
+    expect(validateParent(nodes, undefined, 'arm')).toBeNull()
+  })
+})
+
+describe('deletionOrder (I3)', () => {
+  it('apaga folhas primeiro e o próprio nó por último', () => {
+    const order = deletionOrder(nodes, 'casa')
+    expect(order[order.length - 1]).toBe('casa')
+    expect(order.indexOf('arroz')).toBeLessThan(order.indexOf('arm'))
+    expect(order.indexOf('arm')).toBeLessThan(order.indexOf('coz'))
+    expect(order.sort()).toEqual(['arm', 'arroz', 'casa', 'coz', 'feijao', 'qrt'])
   })
 })
