@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { Icon } from './components/Icons.jsx'
 import { useNodes } from './hooks/useNodes.js'
 import { searchNodes } from './lib/search.js'
 import SearchBar from './components/SearchBar.jsx'
@@ -14,6 +16,7 @@ export default function App() {
   return (
     <>
       <header className="topbar">
+        <Link to="/" className="brand" aria-label="Início" onClick={() => setQuery('')}><Icon name="box" size={24} /></Link>
         <SearchBar value={query} onChange={setQuery} />
       </header>
       <main className="page">

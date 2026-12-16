@@ -59,3 +59,15 @@ export function validateParent(nodes, id, parentId) {
 export function deletionOrder(nodes, id) {
   return [...getDescendantIds(nodes, id).reverse(), id]
 }
+
+export function countContents(nodes, id) {
+  const ids = new Set(getDescendantIds(nodes, id))
+  let folders = 0
+  let items = 0
+  for (const n of nodes) {
+    if (!ids.has(n.id)) continue
+    if (n.type === 'folder') folders++
+    else items++
+  }
+  return { folders, items }
+}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getChildren, getPath, getDescendantIds, canMove, validateParent, deletionOrder } from './tree.js'
+import { getChildren, getPath, getDescendantIds, canMove, validateParent, deletionOrder, countContents } from './tree.js'
 
 const nodes = [
   { id: 'casa', type: 'folder', name: 'Casa', parentId: null },
@@ -113,5 +113,16 @@ describe('deletionOrder (I3)', () => {
     expect(order.indexOf('arroz')).toBeLessThan(order.indexOf('arm'))
     expect(order.indexOf('arm')).toBeLessThan(order.indexOf('coz'))
     expect(order.sort()).toEqual(['arm', 'arroz', 'casa', 'coz', 'feijao', 'qrt'])
+  })
+})
+
+describe('countContents', () => {
+  it('conta pastas e itens de todos os descendentes', () => {
+    expect(countContents(nodes, 'casa')).toEqual({ folders: 3, items: 2 })
+    expect(countContents(nodes, 'arm')).toEqual({ folders: 0, items: 2 })
+  })
+  it('item ou pasta vazia retorna zeros', () => {
+    expect(countContents(nodes, 'arroz')).toEqual({ folders: 0, items: 0 })
+    expect(countContents(nodes, 'qrt')).toEqual({ folders: 0, items: 0 })
   })
 })
