@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "SEU_UID";
+    }
+    match /nodes/{id} {
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.type in ["folder", "item"]
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0;
+    }
+  }
+}
