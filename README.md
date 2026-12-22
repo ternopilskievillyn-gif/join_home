@@ -29,6 +29,17 @@ Buscar `ferro` mostra: **Ferro de passar — último compartimento** em *Casa �
 - Dados em tempo real, com cache offline do Firestore.
 - Interface pensada para celular, com tema claro e escuro automático.
 
+## Cronograma de limpeza
+
+Em `/limpeza` (ícone de vassoura no topo) fica o cronograma de segunda a sexta, dividido entre os dois moradores, com fim de semana livre.
+
+- Manutenção diária (louça + fogão, banheiro) alterna entre os dois a cada dia; cada um também faz uma faxina semanal por dia.
+- Os lados se invertem a cada semana, automaticamente (contagem contínua de semanas desde 29/12/2025).
+- Aba **Hoje**: tarefas dos dois com checklist, botão de marcar como feita e lista de atrasadas. Aba **Semana**: grade seg–sex.
+- "Sou ..." é escolhido uma vez e salvo no navegador; as marcações ficam na coleção `limpeza` do Firestore e aparecem em tempo real para os dois.
+- Para mudar nomes, tarefas, pesos ou a grade dos dias, edite `src/lib/cronograma.js`.
+- As regras novas precisam ser publicadas: `npx firebase-tools deploy --only firestore:rules`.
+
 ## Tecnologias
 
 React 18, Vite, React Router, Firebase (Firestore e Hosting) e Vitest.

@@ -7,28 +7,34 @@ import { searchNodes } from './lib/search.js'
 import SearchBar from './components/SearchBar.jsx'
 import SearchResults from './components/SearchResults.jsx'
 import FolderView from './components/FolderView.jsx'
+import LimpezaPage from './components/LimpezaPage.jsx'
 
 export default function App() {
   const { nodes, loading, error } = useNodes(true)
   const [query, setQuery] = useState('')
   const results = useMemo(() => searchNodes(nodes, query), [nodes, query])
 
+  const inventario = loading ? <p className="muted">Carregando…</p> : <FolderView nodes={nodes} />
+
   return (
     <>
       <header className="topbar">
         <Link to="/" className="brand" aria-label="Início" onClick={() => setQuery('')}><Icon name="box" size={24} /></Link>
         <SearchBar value={query} onChange={setQuery} />
+        <Link to="/limpeza" className="icon-btn" aria-label="Limpeza" onClick={() => setQuery('')}><Icon name="broom" size={24} /></Link>
       </header>
       <main className="page">
+        {query.trim() ? (
+          loading ? <p className="muted">Carregando…</p>
+            : <SearchResults results={results} onPick={() => setQuery('')} />
+        ) : (
+          <Routes>
+            <Route path="/limpeza" element={<LimpezaPage />} />
+            <Route path="/" element={inventario} />
+            <Route path="/pasta/:id" element={inventario} />
+          </Routes>
+        )}
         {error && <p className="error">Erro ao carregar dados: {error.message}</p>}
-        {loading ? <p className="muted">Carregando…</p>
-          : query.trim() ? <SearchResults results={results} onPick={() => setQuery('')} />
-          : (
-            <Routes>
-              <Route path="/" element={<FolderView nodes={nodes} />} />
-              <Route path="/pasta/:id" element={<FolderView nodes={nodes} />} />
-            </Routes>
-          )}
       </main>
     </>
   )

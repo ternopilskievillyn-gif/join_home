@@ -19,6 +19,8 @@ const P = {
   trash: <><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /></>,
   chevron: <path d="m9 6 6 6-6 6" />,
   back: <path d="m15 6-6 6 6 6" />,
+  broom: <><path d="M14 3l-4 8" /><path d="M7 11h8l3 9H5z" /><path d="M9 15l-.5 5M13 15l.5 5" /></>,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
 }
 
 export function Icon({ name, size = 22, className = '' }) {
