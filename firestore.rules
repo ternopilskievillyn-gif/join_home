@@ -28,5 +28,24 @@ service cloud.firestore {
         && request.resource.data.doneBy in ["ela", "andre"]
         && id == request.resource.data.date + "_" + request.resource.data.taskId;
     }
+
+    // Listas de compras e seus itens.
+    match /listas/{id} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 200
+        && request.resource.data.category in ["mercado", "casa", "farmacia", "outros"];
+    }
+    match /compras_itens/{id} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.listId is string
+        && request.resource.data.listId.size() >= 1
+        && request.resource.data.listId.size() <= 50
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 200
+        && request.resource.data.done is bool;
+    }
   }
 }
