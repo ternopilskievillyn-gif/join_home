@@ -20,6 +20,9 @@ const P = {
   chevron: <path d="m9 6 6 6-6 6" />,
   back: <path d="m15 6-6 6 6 6" />,
   broom: <><path d="M14 3l-4 8" /><path d="M7 11h8l3 9H5z" /><path d="M9 15l-.5 5M13 15l.5 5" /></>,
+  cart: <><path d="M3 4h2.5l2 11h10l2-8H7" /><circle cx="9.5" cy="19" r="1.4" /><circle cx="16.5" cy="19" r="1.4" /></>,
+  pill: <><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)" /><path d="m9.2 7.9 6.9 6.2" /></>,
+  tag: <><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.2" /></>,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
 }
 

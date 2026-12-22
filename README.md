@@ -40,6 +40,16 @@ Em `/limpeza` (ícone de vassoura no topo) fica o cronograma de segunda a sexta,
 - Para mudar nomes, tarefas, pesos ou a grade dos dias, edite `src/lib/cronograma.js`.
 - As regras novas precisam ser publicadas: `npx firebase-tools deploy --only firestore:rules`.
 
+## Compras
+
+Em `/compras` (ícone de carrinho no topo) ficam as listas de compras, compartilhadas em tempo real.
+
+- Crie várias listas, cada uma com uma categoria (Mercado, Casa, Farmácia, Outros).
+- Ao digitar um item, o app mostra se ele já existe no inventário ("Já tem: meio pacote · Cozinha › Armário"). A conferência é só leitura.
+- Itens de listas anteriores aparecem como sugestões de um toque.
+- Marque o que foi comprado; "Limpar marcados" remove os riscados.
+- Dados nas coleções `listas` e `compras_itens`. As regras novas precisam ser publicadas: `npx firebase-tools deploy --only firestore:rules`.
+
 ## Tecnologias
 
 React 18, Vite, React Router, Firebase (Firestore e Hosting) e Vitest.

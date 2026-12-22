@@ -8,6 +8,8 @@ import SearchBar from './components/SearchBar.jsx'
 import SearchResults from './components/SearchResults.jsx'
 import FolderView from './components/FolderView.jsx'
 import LimpezaPage from './components/LimpezaPage.jsx'
+import ComprasHome from './components/ComprasHome.jsx'
+import ListaCompras from './components/ListaCompras.jsx'
 
 export default function App() {
   const { nodes, loading, error } = useNodes(true)
@@ -21,6 +23,7 @@ export default function App() {
       <header className="topbar">
         <Link to="/" className="brand" aria-label="Início" onClick={() => setQuery('')}><Icon name="box" size={24} /></Link>
         <SearchBar value={query} onChange={setQuery} />
+        <Link to="/compras" className="icon-btn" aria-label="Compras" onClick={() => setQuery('')}><Icon name="cart" size={24} /></Link>
         <Link to="/limpeza" className="icon-btn" aria-label="Limpeza" onClick={() => setQuery('')}><Icon name="broom" size={24} /></Link>
       </header>
       <main className="page">
@@ -30,6 +33,8 @@ export default function App() {
         ) : (
           <Routes>
             <Route path="/limpeza" element={<LimpezaPage />} />
+            <Route path="/compras" element={<ComprasHome />} />
+            <Route path="/compras/:id" element={<ListaCompras nodes={nodes} />} />
             <Route path="/" element={inventario} />
             <Route path="/pasta/:id" element={inventario} />
           </Routes>
