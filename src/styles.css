@@ -135,3 +135,5 @@ a.row:hover { border-color: var(--yellow); }
 .cp-sug-btn { min-height: 40px; padding: 0 14px; border: 1.5px dashed var(--yellow); border-radius: 999px; background: var(--yellow-soft); color: var(--ink); font-weight: 600; cursor: pointer; }
 .cp-limpar { margin-top: 16px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
+.cp-label { font-weight: 700; font-size: 14px; }
+.cp-nova input, .cp-add input { border-color: var(--muted); }

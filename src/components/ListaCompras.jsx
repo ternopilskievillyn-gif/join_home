@@ -39,7 +39,7 @@ export default function ListaCompras({ nodes }) {
 
   async function adicionar(nome) {
     const n = nome.trim()
-    if (!n) return
+    if (!n) { setAviso('Digite o nome do item no campo acima.'); return }
     if (isDuplicate(itens, id, n)) { setAviso(`“${n}” já está na lista.`); return }
     setAviso('')
     await tentar(async () => { await addItem(id, n); setTexto('') })
@@ -71,8 +71,8 @@ export default function ListaCompras({ nodes }) {
 
       <form className="cp-add" onSubmit={e => { e.preventDefault(); adicionar(texto) }}>
         <input value={texto} onChange={e => { setTexto(e.target.value); setAviso('') }}
-          placeholder="Adicionar item" aria-label="Adicionar item" maxLength={200} />
-        <button className="btn primary" type="submit" disabled={!texto.trim()}>Adicionar</button>
+          placeholder="Toque aqui e digite o item" aria-label="Adicionar item" maxLength={200} />
+        <button className="btn primary" type="submit">Adicionar</button>
       </form>
       {aviso && <p className="cp-aviso" role="status">{aviso}</p>}
       {texto.trim() && <JaTem matches={digitando} />}

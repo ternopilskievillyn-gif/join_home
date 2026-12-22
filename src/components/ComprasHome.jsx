@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from './Icons.jsx'
 import { useCompras } from '../hooks/useCompras.js'
@@ -11,10 +11,15 @@ export default function ComprasHome() {
   const [nome, setNome] = useState('')
   const [categoria, setCategoria] = useState('mercado')
   const [erro, setErro] = useState('')
+  const campo = useRef(null)
 
   async function criar(e) {
     e.preventDefault()
-    if (!nome.trim()) return
+    if (!nome.trim()) {
+      setErro('Digite um nome para a lista, no campo acima.')
+      campo.current?.focus()
+      return
+    }
     setErro('')
     try {
       const id = await createLista({ name: nome, category: categoria })
@@ -34,8 +39,10 @@ export default function ComprasHome() {
       {erro && <p className="error" role="alert">{erro}</p>}
 
       <form className="cp-nova" onSubmit={criar}>
-        <input value={nome} onChange={e => setNome(e.target.value)} placeholder="Nova lista (ex.: Mercado do mês)"
-          aria-label="Nome da nova lista" maxLength={200} />
+        <label className="cp-label" htmlFor="cp-nome">1. Nome da lista</label>
+        <input id="cp-nome" ref={campo} value={nome} onChange={e => { setNome(e.target.value); setErro('') }}
+          placeholder="Toque aqui e digite (ex.: Mercado do mês)" maxLength={200} />
+        <span className="cp-label">2. Tipo de lista</span>
         <div className="cp-cats" role="group" aria-label="Categoria">
           {Object.entries(CATEGORIAS).map(([id, c]) => (
             <button key={id} type="button" className={`cp-cat${categoria === id ? ' on' : ''}`}
@@ -44,7 +51,7 @@ export default function ComprasHome() {
             </button>
           ))}
         </div>
-        <button className="btn primary" type="submit" disabled={!nome.trim()}>Criar lista</button>
+        <button className="btn primary" type="submit">3. Criar lista</button>
       </form>
 
       {loading ? <p className="muted">Carregando…</p>
