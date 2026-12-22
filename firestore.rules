@@ -16,5 +16,17 @@ service cloud.firestore {
             || (request.resource.data.parentId is string
                 && request.resource.data.parentId != id));
     }
+
+    // Cronograma de limpeza: um documento por tarefa feita, id = data_tarefa.
+    match /limpeza/{id} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.date is string
+        && request.resource.data.date.size() == 10
+        && request.resource.data.taskId is string
+        && request.resource.data.taskId.size() >= 1
+        && request.resource.data.taskId.size() <= 50
+        && request.resource.data.doneBy in ["ela", "andre"]
+        && id == request.resource.data.date + "_" + request.resource.data.taskId;
+    }
   }
 }
