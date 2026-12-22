@@ -1,7 +1,7 @@
 // Cronograma de limpeza: tarefas, grade da semana e revezamento.
 // Datas são strings locais 'AAAA-MM-DD'. Para mudar nomes, dias ou pesos, edite este arquivo.
 
-export const NOMES = { ela: 'Esposa', andre: 'André' } // 'Esposa' é provisório
+export const NOMES = { ela: 'Evi', andre: 'André' }
 
 const ANCORA = '2025-12-29' // segunda-feira = semana de índice 0
 
