@@ -16,7 +16,7 @@ export default function LimpezaPage() {
       <h1 className="title">Limpeza da casa</h1>
       <div className="eu" role="group" aria-label="Quem é você?">
         {['ela', 'andre'].map(p => (
-          <button key={p} type="button" className={`chip${eu === p ? ' on' : ''}`}
+          <button key={p} type="button" className={`eu-btn${eu === p ? ' on' : ''}`}
             aria-pressed={eu === p} onClick={() => setEu(p)}>
             Sou {NOMES[p]}
           </button>

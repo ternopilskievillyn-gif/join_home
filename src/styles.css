@@ -95,8 +95,8 @@ a.row:hover { border-color: var(--yellow); }
 
 /* Limpeza */
 .eu { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-.chip { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
-.chip.on { background: var(--yellow); border-color: var(--yellow); }
+.eu-btn { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.eu-btn.on { background: var(--yellow); border-color: var(--yellow); }
 .abas { display: flex; gap: 4px; margin: 4px 0 8px; padding: 4px; border-radius: 14px; background: var(--yellow-soft); }
 .aba { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--yellow-deep); font: inherit; font-weight: 700; cursor: pointer; }
 .aba.on { background: var(--paper); color: var(--ink); }
